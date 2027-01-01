@@ -1,0 +1,11 @@
+.DS_Store
+local.properties
+.gradle/
+build/
+**/build/
+*.p12
+*.key
+*.pem
+*.cer
+active-link.txt
+secrets/
