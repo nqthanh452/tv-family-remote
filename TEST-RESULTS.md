@@ -17,3 +17,6 @@ Physical verification is pending: actual TXP TV loopback ADB transport; local TL
 - VTV1, 2, 3, 4: confirmed focused channel with visual fingerprint on version 316 (1280x720), opened VTVgo player for each. Continuous video playback not verified; source app may still load ads or stream.
 - Navigation and volume key commands accepted; volume state and V3 Home restored.
 - GitHub Pages deployment verified; real iPhone/Android microphone, browser local-network permission/cert trust and physical reboot remain pending owner-side testing.
+
+## Same-origin HTTPS fallback
+The phone reached the receiver's public-trust HTTPS hostname, but the cross-origin request from Pages remained blocked on the phone. The receiver can now serve the same static UI directly at its configured HTTPS hostname, avoiding cross-origin/private-network fetch restrictions. Assets are included from docs at build time; no token is embedded. Verified static response matches docs/index.html, and same-origin authenticated status and Home return HTTP 200 on the actual receiver. Gateway tests cover static routing, wrong host, wrong token and origin rejection.

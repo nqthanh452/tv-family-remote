@@ -9,7 +9,7 @@ BT="${ANDROID_BUILD_TOOLS:-$ANDROID_HOME/build-tools/34.0.0}"
 PLATFORM="$ANDROID_HOME/platforms/android-34/android.jar"
 OUT="$(pwd)/build/local"; mkdir -p "$OUT/classes" "$OUT/dex"
 # No device credentials are packed into the APK; provision TLS PKCS12 separately into app-private files.
-"$BT/aapt2" link -o "$OUT/unsigned-res.apk" -I "$PLATFORM" --manifest app/src/main/AndroidManifest.xml --debug-mode
+"$BT/aapt2" link -o "$OUT/unsigned-res.apk" -I "$PLATFORM" --manifest app/src/main/AndroidManifest.xml -A ../docs --debug-mode
 javac -encoding UTF-8 --release 8 -cp "$PLATFORM:$ZXING_JAR" -d "$OUT/classes" app/src/main/java/vn/familytv/remote/*.java
 jar cf "$OUT/classes.jar" -C "$OUT/classes" .
 "$BT/d8" --lib "$PLATFORM" --min-api 26 --output "$OUT/dex" "$OUT/classes.jar" "$ZXING_JAR"
