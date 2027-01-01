@@ -20,3 +20,8 @@ Physical verification is pending: actual TXP TV loopback ADB transport; local TL
 
 ## Same-origin HTTPS fallback
 The phone reached the receiver's public-trust HTTPS hostname, but the cross-origin request from Pages remained blocked on the phone. The receiver can now serve the same static UI directly at its configured HTTPS hostname, avoiding cross-origin/private-network fetch restrictions. Assets are included from docs at build time; no token is embedded. Verified static response matches docs/index.html, and same-origin authenticated status and Home return HTTP 200 on the actual receiver. Gateway tests cover static routing, wrong host, wrong token and origin rejection.
+
+## Native touchpad and keyboard
+- Android's local HID tool registered a CURSOR | EXTERNAL device, verified actual mouse icon on television and click opened YouTube from V3. Pointer movement and scroll commands accepted in roughly 60–100 ms after initialization; first HID registration ~900 ms in the observed LAN test. Bounded excessive movement returned HTTP 400.
+- Keyboard ASCII input visibly appended "science" in YouTube's focused search field. YouTube does not accept clipboard paste of Vietnamese accents on this device, so Vietnamese keyboard input is transliterated for that app; actual screen displayed "tieng viet". Dedicated text search uses original accents. Other application's native paste support varies and is unverified.
+- Unit tests: parser, command executor, ADB, 19 gateway checks, 11 existing web mocks, 6 new touchpad/keyboard browser gesture mocks. Real iPhone gesture testing remains to be performed by owner.
