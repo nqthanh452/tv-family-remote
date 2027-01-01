@@ -9,3 +9,10 @@ build/
 *.cer
 active-link.txt
 secrets/
+
+*.mobileconfig
+*.raw
+*.b64
+*.apk
+*.jks
+*.keystore
