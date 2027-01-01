@@ -9,3 +9,11 @@
 - Android receiver APK compiled (API 26+, target 32 for this private Android 12 prototype), signed with cloud-only test key, APK signature v2/v3 verified; about 285 KiB. APK is a build test, not a published or installed release.
 
 Physical verification is pending: actual TXP TV loopback ADB transport; local TLS certificate trust on iPhone/Android; QR and real voice; VTV channel focus and playback; YouTube search/open on the receiver; service survival after Mac off and Box reboot. No claim of full operation until these checks pass. Mac was offline; GitHub Pages original UI already live, revised code not pushed from cloud because GitHub authentication lives on Mac.
+
+## Physical TXP Ultra — 2027-01-01
+- Installed separately using owner's local test signing key. V3 Home unchanged.
+- Receiver service foreground; HTTPS verified using the constrained local CA, exact origin, status OK. Invalid token returns HTTP 403.
+- Physical response verified for Vietnamese commands opening VTVgo, YouTube, Netflix, CH Play, Settings, DL Tivi and Home. YouTube name searches sent; no automatic video playback claimed.
+- VTV1, 2, 3, 4: confirmed focused channel with visual fingerprint on version 316 (1280x720), opened VTVgo player for each. Continuous video playback not verified; source app may still load ads or stream.
+- Navigation and volume key commands accepted; volume state and V3 Home restored.
+- GitHub Pages deployment verified; real iPhone/Android microphone, browser local-network permission/cert trust and physical reboot remain pending owner-side testing.
