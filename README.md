@@ -48,3 +48,19 @@ A Vietnamese, family-friendly remote for the owner's Android TV box. The public 
 ## Stop / rollback
 
 Open TV Gia đình Remote and press “Tạm dừng điều khiển từ điện thoại” (disables its boot autostart and stops the service). Existing V3, V1/V2 and stock launcher are separate, unchanged. If the owner asks, uninstall only the receiver package `vn.familytv.remote`; never uninstall the original launcher/V3. On each paired phone remove local CA profile/cert and clear pairing data if stopping. Remove temporary Mac test server; it was configured to auto-expire. No router port forwarding.
+
+## LG webOS second TV (optional)
+The same local Android receiver can route the selected LG commands over a paired
+webOS TLS WebSocket connection. The LG television does not need a new launcher or firmware.
+Build additionally requires Java-WebSocket 1.5.7 and slf4j-api 2.0.6 (WEBSOCKET_JAR,
+SLF4J_JAR), obtained from Maven Central. Provision a private lg-private.json config
+in the receiver's app-private files, containing the verified LG LAN host, pinned
+SHA-256 device certificate fingerprint, and owner-approved registration payload
+with client key. Never commit this configuration, keys, device IPs or raw pairing
+responses. Do not expose the receiver or ADB outside the home LAN.
+The selector switches between the Android Box and LG; app opening, D-pad, volume,
+pointer and focused-field input use the native TV remote interface. On the tested
+LG, the installed YouTube app declares a contentTarget search parameter;
+the receiver sends that intent, but the on-screen search result must be verified.
+VTV channel selection inside the LG app is not yet automated. A stable local
+network address is required for both devices; router DHCP reservations are preferred.

@@ -6,13 +6,14 @@ import java.io.*;import java.net.*;import java.security.*;import java.util.concu
 public class ReceiverService extends Service {
     static final String CERT_FILENAME="receiver.p12"; static final char[] CERT_PASSWORD="family-local".toCharArray();
     private final HidMouse mouse=new HidMouse();private final AdbLocal adb=new AdbLocal();private final CommandExecutor executor=new CommandExecutor(adb);
-    private volatile SSLServerSocket server;private volatile boolean running=false;private final ExecutorService workers=new ThreadPoolExecutor(2,3,10,TimeUnit.SECONDS,new ArrayBlockingQueue<>(8));
+    private LgRemote lg; private volatile SSLServerSocket server;private volatile boolean running=false;private final ExecutorService workers=new ThreadPoolExecutor(2,3,10,TimeUnit.SECONDS,new ArrayBlockingQueue<>(8));
     @Override public IBinder onBind(Intent i){return null;}
     @Override public int onStartCommand(Intent i,int flags,int startId){if(!running){running=true;NotificationManager nm=getSystemService(NotificationManager.class);nm.createNotificationChannel(new NotificationChannel("remote","TV Gia đình Remote",NotificationManager.IMPORTANCE_LOW));Notification notification=new Notification.Builder(this,"remote").setContentTitle("TV Gia đình Remote").setContentText("Chờ lệnh từ điện thoại đã ghép nối").setSmallIcon(android.R.drawable.ic_media_play).build();startForeground(71,notification);new Thread(this::listen,"family-https").start();}return START_STICKY;}
-    @Override public void onDestroy(){running=false;try{if(server!=null)server.close();}catch(Exception ignored){}mouse.close();workers.shutdownNow();super.onDestroy();}
+    @Override public void onDestroy(){running=false;try{if(server!=null)server.close();}catch(Exception ignored){}mouse.close();if(lg!=null)lg.close();workers.shutdownNow();super.onDestroy();}
     String localHost(){java.util.List<String> names=new java.util.ArrayList<>();try(BufferedReader br=new BufferedReader(new FileReader(new File(getFilesDir(),"local-host.txt")))){String n;while((n=br.readLine())!=null&&names.size()<4){if(n.matches("[a-z0-9-]{1,63}\\.duckdns\\.org"))names.add(n+":8443");}}catch(Exception ignored){}return String.join(",",names);}
     byte[] readAsset(String name)throws IOException{try(InputStream in=getAssets().open(name);ByteArrayOutputStream out=new ByteArrayOutputStream()){byte[] b=new byte[4096];int n;while((n=in.read(b))!=-1){out.write(b,0,n);if(out.size()>262144)throw new IOException("asset too large");}return out.toByteArray();}}
     private String dispatch(String type,String value)throws Exception{
+        if(type.startsWith("lg_")){if(lg==null)lg=new LgRemote(new File(getFilesDir(),"lg-private.json"));return lg.execute(type.substring(3),value);}
         if(type.equals("pointer"))return mouse.execute(value);
         if(type.equals("keyboard")){
             if(value==null||value.isEmpty()||value.length()>160||value.matches("(?s).*[\\x00-\\x1f].*"))throw new IllegalArgumentException("Văn bản không hợp lệ.");
